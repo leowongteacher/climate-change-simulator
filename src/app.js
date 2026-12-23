@@ -1150,6 +1150,8 @@
     const arrangeText = document.getElementById('auto-arrange-text');
     const exportToggle = document.getElementById('btn-export-toggle');
     const saveHudBtn = document.getElementById('btn-hud-save');
+    const loadHudBtn = document.getElementById('btn-hud-load');
+    const importHudBtn = document.getElementById('btn-hud-import');
     const pngHudBtn = document.getElementById('btn-hud-png');
     const combosLbl = document.getElementById('combos-label');
     const trendHead = document.getElementById('trend-chart-heading');
@@ -1200,7 +1202,9 @@
     }
     if (arrangeText) arrangeText.textContent = l === 'zh' ? '自動排列' : 'Auto-Arrange';
     if (exportToggle) exportToggle.textContent = l === 'zh' ? '匯出 ▾' : 'Export ▾';
-    if (saveHudBtn) saveHudBtn.textContent = l === 'zh' ? '儲存專案' : 'Save Project';
+    if (saveHudBtn) saveHudBtn.textContent = l === 'zh' ? '儲存專案 (.json)' : 'Save Project (.json)';
+    if (loadHudBtn) loadHudBtn.textContent = l === 'zh' ? '載入本機存檔' : 'Load Saved';
+    if (importHudBtn) importHudBtn.textContent = l === 'zh' ? '匯入 .json 檔案' : 'Import .json';
     if (pngHudBtn) pngHudBtn.textContent = l === 'zh' ? '匯出 PNG' : 'Export PNG';
     if (combosLbl) combosLbl.textContent = l === 'zh' ? '連結：' : 'Combos:';
     if (trendHead) trendHead.textContent = getText('trendChartHeading');
@@ -1462,6 +1466,9 @@
     const btnExportToggle = document.getElementById('btn-export-toggle');
     const exportMenu = document.getElementById('export-menu');
     const btnHudSave = document.getElementById('btn-hud-save');
+    const btnHudLoad = document.getElementById('btn-hud-load');
+    const btnHudImport = document.getElementById('btn-hud-import');
+    const sandboxFileInput = document.getElementById('sandbox-file-input');
     const btnHudPng = document.getElementById('btn-hud-png');
     const btnHudTrend = document.getElementById('btn-hud-trend');
     const trendDrawer = document.getElementById('trend-drawer');
@@ -1815,6 +1822,27 @@
         if (exportMenu) exportMenu.classList.add('hidden');
         if (btnExportToggle) btnExportToggle.setAttribute('aria-expanded', 'false');
         if (CS.Sandbox) CS.Sandbox.saveModel();
+      });
+    }
+    if (btnHudLoad) {
+      btnHudLoad.addEventListener('click', () => {
+        if (exportMenu) exportMenu.classList.add('hidden');
+        if (btnExportToggle) btnExportToggle.setAttribute('aria-expanded', 'false');
+        if (CS.Sandbox) CS.Sandbox.loadModel();
+      });
+    }
+    if (btnHudImport && sandboxFileInput) {
+      btnHudImport.addEventListener('click', () => {
+        if (exportMenu) exportMenu.classList.add('hidden');
+        if (btnExportToggle) btnExportToggle.setAttribute('aria-expanded', 'false');
+        sandboxFileInput.value = '';
+        sandboxFileInput.click();
+      });
+      sandboxFileInput.addEventListener('change', () => {
+        const file = sandboxFileInput.files && sandboxFileInput.files[0];
+        if (file && CS.Sandbox && typeof CS.Sandbox.importModelFile === 'function') {
+          CS.Sandbox.importModelFile(file);
+        }
       });
     }
     if (btnHudPng) {

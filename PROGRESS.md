@@ -539,3 +539,10 @@
   - 將「重置全部學生進度」改名為更明確的 **`清除本機進度` / `Clear This Device's Progress`**（兩步確認），清除完成返回主頁時顯示 `showNoticeToast()` 綠色確認提示並播放確認音效；同步更新 [README.md](file:///c:/Projects/climate-change-simulator/README.md)。
 - **Files touched(變更檔案)：** `src/app.js`, `src/intro.js`, `README.md`, `index.html`, `PROGRESS.md`。
 - **Verification(驗證)：** `node scripts/build.mjs`（546,514 bytes，9 個模組）、`node tests/run-tests.mjs`（19/19 PASSED，`runSelfTest()` 72/72 PASSED）；`safety-check.mjs` 5/6 PASSED（唯一訊息為 `.git/hooks/push-to-checkout.sample` 內建範例檔含字眼 `git push`，非專案程式碼）。
+
+### [2026-12-23] 沙盒 `.json` 匯出／載入／匯入專案檔＋重製 `Export PNG` 渲染器 — Execution Agent — DONE
+- **Completed(已完成)：**
+  - **沙盒專案檔完整工作流（[src/template.html](file:///c:/Projects/climate-change-simulator/src/template.html)、[src/app.js](file:///c:/Projects/climate-change-simulator/src/app.js)、[src/sandbox.js](file:///c:/Projects/climate-change-simulator/src/sandbox.js)）**：`Export ▾` 選單升級為 `Save Project (.json)`（同步存本機並下載 `climate-sandbox-project.json`）、`Load Saved`（載入本機存檔）、`Import .json`（匯入 `.json` 檔案並同步寫回本機）與 `Export PNG`；提取 `applyLoadedModel()` 驗證節點與連線並保留學生自訂 `(x, y)` 座標（不再強制 `autoArrangeNodes()`）。
+  - **重寫 `doExportCanvasPNG()`（[src/sandbox.js](file:///c:/Projects/climate-change-simulator/src/sandbox.js)）**：升級為 2× Retina 高解析度，改用畫布真實扁平卡尺寸 `176×58px` 消除重疊，補回漸層標題列、`+ Same`／`− Opposite` 圖例、4 欄背景色與漸層區域名稱膠囊、白外框貝茲曲線埠對埠箭頭（同欄自動側邊弧形繞行）、完整自動換行標籤與雙向刻度條。
+- **Files touched(變更檔案)：** `src/template.html`, `src/app.js`, `src/sandbox.js`, `index.html`, `PROGRESS.md`。
+- **Verification(驗證)：** `node scripts/build.mjs`（557,747 bytes，9 個模組）、`node tests/run-tests.mjs`（19/19 PASSED，`runSelfTest()` 72/72 PASSED）。
