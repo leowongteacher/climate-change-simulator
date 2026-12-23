@@ -532,3 +532,10 @@
   - 完整備份原圖至 `assets_backup/`，以 Pillow（Lanczos＋保留 PNG RGBA 透明度）批次壓縮 29 張使用中圖片：**`160.51 MB` → `2.61 MB`（節省 `157.90 MB`，`-98.4%`）**（因素圖示 320px、`logo-icon.png` 384px、`pip-mascot.png` 512px、`earth_*.png` 256px、任務縮圖 960px JPEG q84、四區背景 768px JPEG q82）。未刪除任何未使用參考／備份檔。
 - **Files touched(變更檔案)：** `.nojekyll`, `.gitignore`, `src/data.js`, `assets/`（29 張使用中圖檔）, `index.html`, `PROGRESS.md`。
 - **Verification(驗證)：** `node scripts/build.mjs`（547,243 bytes，9 個模組）、`node tests/run-tests.mjs`（19/19 PASSED，`runSelfTest()` 72/72 PASSED）、`node scripts/safety-check.mjs`（6/6 checks PASSED）、部署核對腳本確認 **40/40 引用檔案大小寫完全一致、0 缺檔、0 絕對路徑**。
+
+### [2026-12-23] 精簡教師控制台（移除「課堂共用 iPad 模式」、明確化「清除本機進度」＋完成提示 Toast） — Execution Agent — DONE
+- **Completed(已完成)：**
+  - 移除 [src/app.js](file:///c:/Projects/climate-change-simulator/src/app.js) 與 [src/intro.js](file:///c:/Projects/climate-change-simulator/src/intro.js) 內的「課堂共用 iPad 模式」開關與邏輯（`SHARED_IPAD_KEY`、`isSharedIpadMode`、`setSharedIpadMode`、`btn-tc-shared`）。
+  - 將「重置全部學生進度」改名為更明確的 **`清除本機進度` / `Clear This Device's Progress`**（兩步確認），清除完成返回主頁時顯示 `showNoticeToast()` 綠色確認提示並播放確認音效；同步更新 [README.md](file:///c:/Projects/climate-change-simulator/README.md)。
+- **Files touched(變更檔案)：** `src/app.js`, `src/intro.js`, `README.md`, `index.html`, `PROGRESS.md`。
+- **Verification(驗證)：** `node scripts/build.mjs`（546,514 bytes，9 個模組）、`node tests/run-tests.mjs`（19/19 PASSED，`runSelfTest()` 72/72 PASSED）；`safety-check.mjs` 5/6 PASSED（唯一訊息為 `.git/hooks/push-to-checkout.sample` 內建範例檔含字眼 `git push`，非專案程式碼）。

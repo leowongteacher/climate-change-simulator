@@ -4,7 +4,6 @@
   const CS = (global.ClimateSim = global.ClimateSim || {});
 
   const TROPHY_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`;
-  const SHARED_IPAD_KEY = 'cda_shared_ipad_mode';
   const STUDENT_INFO_KEY = 'cda_student_info_v1';
   const TEACHER_SESSION_KEY = 'cda_teacher_unlocked';
   let trendModalOpen = false;
@@ -465,22 +464,18 @@
     unlock: unlockAudio
   };
 
-  function isSharedIpadMode() {
-    try {
-      return Boolean(global.localStorage && global.localStorage.getItem(SHARED_IPAD_KEY) === 'true');
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function setSharedIpadMode(enabled) {
-    try {
-      if (global.localStorage) {
-        global.localStorage.setItem(SHARED_IPAD_KEY, enabled ? 'true' : 'false');
-      }
-    } catch (err) {
-      // ignore storage errors
-    }
+  function showNoticeToast(message) {
+    const old = document.getElementById('cda-notice-toast');
+    if (old) old.remove();
+    const el = document.createElement('div');
+    el.id = 'cda-notice-toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.textContent = message;
+    el.style.cssText = 'position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:10000;background:#0f766e;color:#fff;font-family:var(--font-display);font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;border:2px solid #99f6e4;box-shadow:0 10px 26px rgba(15,45,74,0.28);pointer-events:none;transition:opacity 0.25s ease;';
+    document.body.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; }, 2600);
+    setTimeout(() => { el.remove(); }, 2950);
   }
 
   function loadStudentInfo() {
@@ -931,7 +926,6 @@
     const isZh = l === 'zh';
     const p = CS.Missions.getProgress();
     const demoOn = Boolean(p && p.teacherDemoUnlock);
-    const sharedOn = isSharedIpadMode();
 
     overlay.innerHTML = `
       <div class="modal-card tc-modal" style="max-width:500px;">
@@ -940,16 +934,9 @@
           <div class="tc-row">
             <div>
               <strong>${isZh ? '示範全解鎖（4 關全開）' : 'Unlock All 4 Stages (Demo Mode)'}</strong>
-              <p>${isZh ? '方便老師講解任意關卡，不會改動學生分數。' : 'Jump to any stage for class demos without changing scores.'}</p>
+              <p>${isZh ? '方便老師講解任意關卡，不會改動學生星數。' : 'Jump to any stage for class demos without changing stars.'}</p>
             </div>
             <button id="btn-tc-unlock" class="btn tc-toggle-btn${demoOn ? ' is-on' : ''}" type="button">${demoOn ? (isZh ? '已開啟' : 'ON') : (isZh ? '已關閉' : 'OFF')}</button>
-          </div>
-          <div class="tc-row">
-            <div>
-              <strong>${isZh ? '課堂共用 iPad 模式' : 'Shared iPad Mode'}</strong>
-              <p>${isZh ? '每次開啟新分頁時自動重現偵探手冊教學。' : 'Re-show Field Guide once per new tab/lesson.'}</p>
-            </div>
-            <button id="btn-tc-shared" class="btn tc-toggle-btn${sharedOn ? ' is-on' : ''}" type="button">${sharedOn ? (isZh ? '已開啟' : 'ON') : (isZh ? '已關閉' : 'OFF')}</button>
           </div>
           <div class="tc-row">
             <div>
@@ -960,10 +947,10 @@
           </div>
           <div class="tc-row tc-row-danger">
             <div>
-              <strong>${isZh ? '重置全部學生進度' : 'Reset All Student Progress'}</strong>
-              <p>${isZh ? '清除分數、星等、沙盒存檔及姓名，供下一節學生使用。' : 'Wipe scores, stars, sandbox save & student name for next class.'}</p>
+              <strong>${isZh ? '清除本機進度' : "Clear This Device's Progress"}</strong>
+              <p>${isZh ? '重設此裝置的星等、沙盒存檔、姓名與教學紀錄，供下一位學生使用。' : 'Wipe stars, sandbox save, student name & guide flag on this device for the next student.'}</p>
             </div>
-            <button id="btn-tc-reset" class="btn btn-danger" type="button">${isZh ? '重置進度' : 'Reset All'}</button>
+            <button id="btn-tc-reset" class="btn btn-danger" type="button">${isZh ? '清除本機' : 'Clear Device'}</button>
           </div>
         </div>
         <div class="modal-actions" style="margin-top:14px;">
@@ -991,14 +978,6 @@
       });
     }
 
-    const sharedBtn = document.getElementById('btn-tc-shared');
-    if (sharedBtn) {
-      sharedBtn.addEventListener('click', () => {
-        setSharedIpadMode(!isSharedIpadMode());
-        renderTeacherConsoleBody();
-      });
-    }
-
     const reportBtn = document.getElementById('btn-tc-report');
     if (reportBtn) {
       reportBtn.addEventListener('click', () => openReportCardModal());
@@ -1011,12 +990,14 @@
         if (!armed) {
           armed = true;
           resetBtn.classList.add('tc-danger-confirm');
-          resetBtn.textContent = isZh ? '確定清除並回主頁？' : 'Confirm Wipe?';
+          resetBtn.textContent = isZh ? '確定清除本機？' : 'Confirm Clear?';
           return;
         }
         CS.Missions.resetAllStudentProgress();
         closeTc();
         showIntro();
+        showNoticeToast(isZh ? '已清除本機進度，回到全新狀態！' : 'This device has been reset for the next student!');
+        playSfx('checkPass');
       });
     }
   }

@@ -52,23 +52,12 @@
     m4: { en: 'Earth Rescue', zh: '終極任務', cls: 'diff-rescue' }
   };
 
-  // In Shared iPad Mode (toggled in Teacher Console), Field Guide reopens once per new tab/lesson via sessionStorage.
   const FIELD_GUIDE_SEEN_KEY = 'cda_field_guide_seen';
-  const SHARED_IPAD_KEY = 'cda_shared_ipad_mode';
   let fieldGuideOpen = false;
-
-  function isSharedIpadMode() {
-    try {
-      return Boolean(global.localStorage && global.localStorage.getItem(SHARED_IPAD_KEY) === 'true');
-    } catch (err) {
-      return false;
-    }
-  }
 
   function hasSeenFieldGuide() {
     try {
-      const store = isSharedIpadMode() ? global.sessionStorage : global.localStorage;
-      return Boolean(store && store.getItem(FIELD_GUIDE_SEEN_KEY) === 'true');
+      return Boolean(global.localStorage && global.localStorage.getItem(FIELD_GUIDE_SEEN_KEY) === 'true');
     } catch (err) {
       return true;
     }
@@ -76,9 +65,8 @@
 
   function markFieldGuideSeen() {
     try {
-      const store = isSharedIpadMode() ? global.sessionStorage : global.localStorage;
-      if (store) {
-        store.setItem(FIELD_GUIDE_SEEN_KEY, 'true');
+      if (global.localStorage) {
+        global.localStorage.setItem(FIELD_GUIDE_SEEN_KEY, 'true');
       }
     } catch (err) {
       // ignore storage quota errors

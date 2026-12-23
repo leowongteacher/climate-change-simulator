@@ -19,9 +19,8 @@ An interactive, offline-first systems-modeling web app designed for **Hong Kong 
 2. **Offline Cartoon SFX (`CS.Sound` + `assets/sounds/*.mp3`):** Built-in Web Audio cartoon sound engine with optional local MP3 overrides in [`assets/sounds/`](./assets/sounds/README.txt). Volume is controlled directly via the device's physical buttons.
 3. **Teacher Console:** Click the graduation cap icon on the Home screen (or **long-press the logo for 1.2s**) and enter the Teacher PIN (default **`Blmcsswcw`**) to:
    - Toggle **Unlock All 4 Stages** for classroom demonstration without affecting student stars;
-   - Toggle **Shared iPad Mode** (re-show the Field Guide on every new tab);
    - Open and export the Report Card;
-   - **Reset All Student Progress** (two-step confirmation) between classes.
+   - **Clear This Device's Progress** (two-step confirmation + confirmation toast) to wipe stars, sandbox save, student name & guide flag on that device for the next student.
 
 ### Quick Commands
 
@@ -55,9 +54,8 @@ node scripts/safety-check.mjs
 2. **離線卡通遊戲音效（`CS.Sound` + `assets/sounds/*.mp3`）**：內建卡通 Web Audio 特效音與升級版過關慶祝樂曲（由各部 iPad 實體音量／靜音鍵控制）；若想替換為真實 MP3，只需放入 [`assets/sounds/`](./assets/sounds/README.txt)（免改程式碼，自動優先載入）。
 3. **教師課堂控制台**：點選首頁「畢業帽」圖示，或**長按 Logo 1.2 秒**並輸入教師 PIN 碼（預設 **`Blmcsswcw`**），即可：
    - 開關 **示範全解鎖（Unlock All 4 Stages）** 供課堂講解而不影響學生星數；
-   - 開關 **課堂共用 iPad 模式**（每次開新分頁自動重現 Field Guide 教學）；
    - 快速檢視與匯出學生成績表；
-   - **兩步確認重置全部學生進度**（清除星等、沙盒存檔與姓名，方便下一節課堂交接）。
+   - **清除本機進度**（兩步確認＋完成提示，重設這部裝置的星等、沙盒存檔、姓名與教學紀錄，供下一位學生使用）。
 
 ### 給教師的指引（自訂因素、任務與教師 PIN）
 
