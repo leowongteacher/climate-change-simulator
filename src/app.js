@@ -1152,7 +1152,6 @@
     const saveHudBtn = document.getElementById('btn-hud-save');
     const loadHudBtn = document.getElementById('btn-hud-load');
     const importHudBtn = document.getElementById('btn-hud-import');
-    const pngHudBtn = document.getElementById('btn-hud-png');
     const combosLbl = document.getElementById('combos-label');
     const trendHead = document.getElementById('trend-chart-heading');
 
@@ -1201,11 +1200,10 @@
       homeBtn.setAttribute('title', homeLabel);
     }
     if (arrangeText) arrangeText.textContent = l === 'zh' ? '自動排列' : 'Auto-Arrange';
-    if (exportToggle) exportToggle.textContent = l === 'zh' ? '匯出 ▾' : 'Export ▾';
+    if (exportToggle) exportToggle.textContent = l === 'zh' ? '專案 ▾' : 'Project ▾';
     if (saveHudBtn) saveHudBtn.textContent = l === 'zh' ? '儲存專案 (.json)' : 'Save Project (.json)';
     if (loadHudBtn) loadHudBtn.textContent = l === 'zh' ? '載入本機存檔' : 'Load Saved';
     if (importHudBtn) importHudBtn.textContent = l === 'zh' ? '匯入 .json 檔案' : 'Import .json';
-    if (pngHudBtn) pngHudBtn.textContent = l === 'zh' ? '匯出 PNG' : 'Export PNG';
     if (combosLbl) combosLbl.textContent = l === 'zh' ? '連結：' : 'Combos:';
     if (trendHead) trendHead.textContent = getText('trendChartHeading');
     const trendResize = document.getElementById('trend-resize-handle');
@@ -1469,7 +1467,6 @@
     const btnHudLoad = document.getElementById('btn-hud-load');
     const btnHudImport = document.getElementById('btn-hud-import');
     const sandboxFileInput = document.getElementById('sandbox-file-input');
-    const btnHudPng = document.getElementById('btn-hud-png');
     const btnHudTrend = document.getElementById('btn-hud-trend');
     const trendDrawer = document.getElementById('trend-drawer');
     const trendDrawerHead = document.getElementById('trend-drawer-head');
@@ -1843,13 +1840,6 @@
         if (file && CS.Sandbox && typeof CS.Sandbox.importModelFile === 'function') {
           CS.Sandbox.importModelFile(file);
         }
-      });
-    }
-    if (btnHudPng) {
-      btnHudPng.addEventListener('click', () => {
-        if (exportMenu) exportMenu.classList.add('hidden');
-        if (btnExportToggle) btnExportToggle.setAttribute('aria-expanded', 'false');
-        if (CS.Sandbox) CS.Sandbox.exportCanvasPNG();
       });
     }
     if (btnTrendToggle) {

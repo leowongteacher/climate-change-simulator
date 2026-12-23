@@ -546,3 +546,8 @@
   - **重寫 `doExportCanvasPNG()`（[src/sandbox.js](file:///c:/Projects/climate-change-simulator/src/sandbox.js)）**：升級為 2× Retina 高解析度，改用畫布真實扁平卡尺寸 `176×58px` 消除重疊，補回漸層標題列、`+ Same`／`− Opposite` 圖例、4 欄背景色與漸層區域名稱膠囊、白外框貝茲曲線埠對埠箭頭（同欄自動側邊弧形繞行）、完整自動換行標籤與雙向刻度條。
 - **Files touched(變更檔案)：** `src/template.html`, `src/app.js`, `src/sandbox.js`, `index.html`, `PROGRESS.md`。
 - **Verification(驗證)：** `node scripts/build.mjs`（557,747 bytes，9 個模組）、`node tests/run-tests.mjs`（19/19 PASSED，`runSelfTest()` 72/72 PASSED）。
+
+### [2026-12-23] 刪除沙盒 `Export PNG` 功能（保留成績表 PNG 與沙盒 `.json` 專案存取） — Execution Agent — DONE
+- **Completed(已完成)：** 移除 [src/template.html](file:///c:/Projects/climate-change-simulator/src/template.html) `#btn-hud-png`、將選單按鈕標籤由 `Export ▾ / 匯出 ▾` 更新為 `Project ▾ / 專案 ▾`；移除 [src/app.js](file:///c:/Projects/climate-change-simulator/src/app.js) 對應事件與標籤；移除 [src/sandbox.js](file:///c:/Projects/climate-change-simulator/src/sandbox.js) 的 `exportCanvasPNG`／`doExportCanvasPNG` 及輔助函式。保留沙盒 `.json` 儲存／載入／匯入與學生「成績表」PNG 匯出。
+- **Files touched(變更檔案)：** `src/template.html`, `src/app.js`, `src/sandbox.js`, `index.html`, `PROGRESS.md`。
+- **Verification(驗證)：** `node scripts/build.mjs`（542,330 bytes，9 個模組）、`node tests/run-tests.mjs`（19/19 PASSED，`runSelfTest()` 72/72 PASSED）。
