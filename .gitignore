@@ -1,0 +1,16 @@
+# OS & Editor Noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+assets_backup/
+
+# Keep source, tasks, scripts, tests, docs, and final deliverable index.html
+!index.html
+!src/
+!tasks/
+!scripts/
+!tests/
+!docs/

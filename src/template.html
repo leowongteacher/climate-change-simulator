@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Climate Detective Adventure</title>
+  <!-- {{STYLE_INJECT}} -->
+</head>
+<body>
+  <section id="intro-screen" class="intro-screen" aria-label="Welcome">
+    <div class="intro-container">
+      <h1 id="intro-title" class="intro-title">Climate Detective Adventure</h1>
+      <p id="intro-subtitle" class="intro-subtitle">
+        You are a Climate Detective! Help Earth uncover why global temperatures are rising.
+      </p>
+      <div class="intro-actions">
+        <button id="btn-start-m1" class="btn btn-primary" type="button">Start Mission 1</button>
+        <button id="btn-start-sandbox" class="btn btn-secondary" type="button">Free Explore (Sandbox)</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell eco-shell hidden">
+    <!-- Glossy Teal-to-Blue Top Header Bar -->
+    <header id="top-bar" class="top-bar eco-top-bar">
+      <div class="eco-header-left">
+        <button id="btn-logo-home" class="eco-logo-lockup" type="button" aria-label="Return to Quest Map">
+          <img class="eco-logo-icon" src="assets/ui/logo-icon.png" alt="Climate Detective Adventure">
+          <span class="eco-brand-wordmark">
+            <span class="eco-brand-line-1">CLIMATE DETECTIVE</span>
+            <span class="eco-brand-line-2">ADVENTURE</span>
+          </span>
+        </button>
+        <button id="btn-home" class="btn eco-pill-btn eco-pill-home eco-home-icon-btn" type="button" aria-label="Home" title="Home">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+        </button>
+        <span class="app-brand sr-only">Climate Change Simulator</span>
+        <nav id="stage-nav" class="stage-nav eco-stage-nav" aria-label="Stage Switcher"></nav>
+      </div>
+
+      <div class="top-bar-actions eco-header-right">
+        <button id="btn-ws-guide" class="btn eco-pill-btn eco-pill-lang" type="button">Field Guide</button>
+        <button id="btn-presets" class="btn eco-pill-btn eco-pill-lang hidden" type="button">Presets</button>
+        <button id="btn-lang" class="btn eco-pill-btn eco-pill-lang" type="button">EN / 中文</button>
+      </div>
+    </header>
+
+    <!-- Full-area Report Card View (keeps real Top Bar visible) -->
+    <section id="report-screen" class="report-screen hidden" aria-label="Student Report Card"></section>
+
+    <!-- Main Scrollable / Zoomable 4-Zone Eco-World Canvas -->
+    <main id="canvas-stage" class="canvas-stage eco-canvas-stage" aria-label="4-Zone Eco-World Canvas">
+      <div id="zone-bg-grid" class="eco-zone-grid" aria-hidden="true"></div>
+
+      <!-- Top-Left Pip Polar Bear Avatar + Collapsible TIPS Bubble -->
+      <section id="coach-box" class="coach-box eco-pip-widget is-collapsed" aria-live="polite">
+        <div class="eco-pip-anchor">
+          <button id="btn-coach-toggle" class="eco-pip-avatar-btn" type="button" aria-expanded="false" aria-label="Toggle Pip Tips">
+            <span class="eco-pip-ring">
+              <img id="coach-pip-img" class="eco-pip-avatar-img" src="assets/ui/pip-mascot.png" alt="Pip the Polar Bear" draggable="false">
+            </span>
+            <span id="coach-mood-badge" class="eco-pip-mood-badge hidden" aria-hidden="true"></span>
+            <span id="coach-tips-pill" class="eco-pip-tips-pill">
+              <span id="coach-tips-label">TIPS</span>
+              <span class="eco-pip-caret" aria-hidden="true">▾</span>
+            </span>
+            <span id="coach-unread-dot" class="eco-pip-unread hidden" aria-hidden="true"></span>
+          </button>
+          <div id="coach-fx-layer" class="eco-pip-fx-layer" aria-hidden="true"></div>
+        </div>
+        <div id="coach-bubble" class="eco-pip-bubble" role="region" aria-label="Pip Tips">
+          <span id="coach-hint-badge" class="coach-hint-badge hidden"></span>
+          <div id="coach-message" class="eco-coach-msg"></div>
+          <div class="eco-pip-bubble-footer">
+            <button id="btn-hint" class="btn eco-pip-hint-btn" type="button">Hint</button>
+            <button id="btn-coach-close" class="eco-pip-close-btn" type="button" aria-label="Collapse Tips">×</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Consolidated Top-Right Floating 3D Control Bar -->
+      <div class="eco-hud-strip eco-floating-hud" role="region" aria-label="Simulation Controls HUD">
+        <button id="btn-badges" class="btn eco-3d-btn eco-hud-badges-btn" type="button" aria-label="Badges and Combos">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span id="badges-count">0/4</span>
+        </button>
+        <span id="combos-label" class="sr-only">Combos:</span>
+        <strong id="progress-text" class="sr-only">0/4</strong>
+        <div id="progress-wrap" class="sr-only">
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="sim-controls" class="eco-hud-inline-group">
+          <div class="sim-btn-row eco-sim-btns"></div>
+        </div>
+
+        <button id="btn-hud-trend" class="btn eco-3d-btn eco-btn-trend" type="button" aria-label="Trend Graph">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="16 7 21 7 21 12"/></svg>
+          <span id="trend-btn-label">Trend</span>
+        </button>
+
+        <span class="eco-hud-divider" aria-hidden="true"></span>
+
+        <span id="mission-title" class="eco-mission-chip sr-only">Stage 1</span>
+        <div id="hud-mission-btns" class="eco-io-btns">
+          <button id="btn-reset" class="btn eco-3d-btn eco-mini-btn eco-mini-reset" type="button">Reset Stage</button>
+        </div>
+        <div id="hud-sandbox-btns" class="eco-io-btns eco-export-wrap hidden">
+          <button id="btn-export-toggle" class="btn eco-3d-btn eco-mini-btn eco-mini-export" type="button" aria-haspopup="true" aria-expanded="false">Export ▾</button>
+          <div id="export-menu" class="eco-export-menu hidden" role="menu">
+            <button id="btn-hud-save" class="eco-export-item" type="button" role="menuitem">Save Project</button>
+            <button id="btn-hud-png" class="eco-export-item" type="button" role="menuitem">Export PNG</button>
+          </div>
+        </div>
+        <button id="btn-check" class="btn eco-3d-btn eco-mini-btn eco-mini-check" type="button">Check ✓</button>
+      </div>
+
+      <div id="canvas-zoom-wrap" class="eco-zoom-wrap">
+        <div id="canvas-grid" class="canvas-grid eco-canvas-grid">
+          <div id="stage1-banner" class="eco-stage1-banner hidden"></div>
+          <div id="ghost-layer" class="ghost-layer" aria-hidden="true"></div>
+          <svg id="arrow-layer" class="arrow-layer" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrowhead-pos" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11.5" refY="7" orient="auto">
+                <path d="M 2 2.2 Q 4.2 7 2 11.8 L 12.5 7 z" fill="#e85349" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></path>
+              </marker>
+              <marker id="arrowhead-neg" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11.5" refY="7" orient="auto">
+                <path d="M 2 2.2 Q 4.2 7 2 11.8 L 12.5 7 z" fill="#2d82d6" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></path>
+              </marker>
+              <marker id="arrowhead-ok" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11.5" refY="7" orient="auto">
+                <path d="M 2 2.2 Q 4.2 7 2 11.8 L 12.5 7 z" fill="#16a34a" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></path>
+              </marker>
+              <marker id="arrowhead-warn" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11.5" refY="7" orient="auto">
+                <path d="M 2 2.2 Q 4.2 7 2 11.8 L 12.5 7 z" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></path>
+              </marker>
+              <marker id="arrowhead-err" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11.5" refY="7" orient="auto">
+                <path d="M 2 2.2 Q 4.2 7 2 11.8 L 12.5 7 z" fill="#EF4444" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></path>
+              </marker>
+            </defs>
+          </svg>
+          <div id="node-layer" class="node-layer"></div>
+        </div>
+      </div>
+
+      <!-- Pop-up Touch Slider Bubble -->
+      <div id="slider-popover" class="eco-slider-popover hidden" role="dialog" aria-label="Adjust Factor Level"></div>
+
+      <!-- Arrow Edit / Sign Picker Popover -->
+      <div id="arrow-popover" class="arrow-popover eco-arrow-popover hidden" role="dialog" aria-label="Edit Causal Link"></div>
+
+      <!-- Non-Blocking Draggable Live Trend Drawer (hidden by default so iPad canvas stays open) -->
+      <aside id="trend-drawer" class="eco-trend-drawer hidden" aria-label="Live Trend Graph">
+        <div id="trend-drawer-head" class="eco-trend-drawer-head">
+          <h3 id="trend-chart-heading" class="eco-trend-title">Trend Over Time</h3>
+          <div class="eco-trend-drawer-btns">
+            <button id="btn-trend-focus" class="eco-trend-chip-btn is-active" type="button" title="Toggle Key Curves / All">Focus</button>
+            <button id="btn-trend-expand" class="eco-trend-mini-icon" type="button" aria-label="Expand Trend Graph" title="Expand">⤢</button>
+            <button id="btn-trend-close" class="eco-trend-mini-icon" type="button" aria-label="Close Trend Graph" title="Close">×</button>
+          </div>
+        </div>
+        <div class="eco-trend-drawer-body">
+          <svg id="trend-chart" class="trend-chart" viewBox="0 0 320 185" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Simulation Trend Chart"></svg>
+          <div id="trend-tooltip" class="trend-tooltip hidden" role="status"></div>
+          <div id="trend-legend" class="trend-legend"></div>
+        </div>
+        <div id="trend-resize-handle" class="eco-trend-resize-handle" role="separator" aria-label="Resize Trend Graph" title="Drag to resize" tabindex="0">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 5L5 14M14 9.5L9.5 14M14 13.5L13.5 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+      </aside>
+
+      <!-- Hidden live bars holder for charts.js compatibility -->
+      <div class="hidden" aria-hidden="true">
+        <div id="sim-bars"></div>
+      </div>
+
+      <!-- Floating Zoom & Auto-Arrange Pill -->
+      <div class="eco-zoom-pill" role="group" aria-label="Canvas Zoom and Layout Tools">
+        <button id="btn-zoom-out" class="eco-zoom-btn" type="button" aria-label="Zoom Out">−</button>
+        <span id="zoom-pct-label" class="eco-zoom-pct">100%</span>
+        <button id="btn-zoom-in" class="eco-zoom-btn" type="button" aria-label="Zoom In">+</button>
+        <button id="btn-zoom-fit" class="eco-zoom-btn eco-zoom-fit" type="button" aria-label="Fit All">Fit All</button>
+        <button id="btn-auto-arrange" class="eco-zoom-btn eco-zoom-arrange" type="button" aria-label="Auto-Arrange">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+          <span id="auto-arrange-text">Auto-Arrange</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Playing-Card Hand Deck (Hearthstone-style Swipe Dock) -->
+    <section id="palette-panel" class="eco-deck-dock" aria-label="Factor Card Deck">
+      <div class="eco-deck-tabs" role="tablist" aria-label="Factor Categories">
+        <button type="button" class="eco-deck-tab is-active" data-deck-tab="All" role="tab" aria-selected="true">All 17</button>
+        <button type="button" class="eco-deck-tab" data-deck-tab="Actions" role="tab" aria-selected="false">Human Choices</button>
+        <button type="button" class="eco-deck-tab" data-deck-tab="Energy & Forest" role="tab" aria-selected="false">Energy, Land & Farming</button>
+        <button type="button" class="eco-deck-tab" data-deck-tab="Gases" role="tab" aria-selected="false">Gases</button>
+        <button type="button" class="eco-deck-tab" data-deck-tab="Impacts" role="tab" aria-selected="false">Impacts</button>
+      </div>
+      <div class="eco-deck-tray">
+        <button id="btn-deck-left" class="eco-deck-arrow" type="button" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="eco-wood-desk eco-wood-tray">
+          <div class="eco-wood-slot-groove" aria-hidden="true"></div>
+          <div id="palette-list" class="eco-deck-rail"></div>
+          <div class="eco-wood-slot-lip" aria-hidden="true"></div>
+        </div>
+        <button id="btn-deck-right" class="eco-deck-arrow" type="button" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <span id="palette-heading" class="sr-only">Factor Deck</span>
+    </section>
+  </div>
+
+  <div id="deck-inspect-portal" class="eco-deck-portal hidden" aria-hidden="true"></div>
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true"></div>
+  <div id="celebration-fx" class="celebration-fx hidden" aria-hidden="true"></div>
+
+  <!-- {{SCRIPT_INJECT}} -->
+</body>
+</html>
