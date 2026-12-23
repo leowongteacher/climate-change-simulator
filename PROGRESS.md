@@ -551,3 +551,13 @@
 - **Completed(已完成)：** 移除 [src/template.html](file:///c:/Projects/climate-change-simulator/src/template.html) `#btn-hud-png`、將選單按鈕標籤由 `Export ▾ / 匯出 ▾` 更新為 `Project ▾ / 專案 ▾`；移除 [src/app.js](file:///c:/Projects/climate-change-simulator/src/app.js) 對應事件與標籤；移除 [src/sandbox.js](file:///c:/Projects/climate-change-simulator/src/sandbox.js) 的 `exportCanvasPNG`／`doExportCanvasPNG` 及輔助函式。保留沙盒 `.json` 儲存／載入／匯入與學生「成績表」PNG 匯出。
 - **Files touched(變更檔案)：** `src/template.html`, `src/app.js`, `src/sandbox.js`, `index.html`, `PROGRESS.md`。
 - **Verification(驗證)：** `node scripts/build.mjs`（542,330 bytes，9 個模組）、`node tests/run-tests.mjs`（19/19 PASSED，`runSelfTest()` 72/72 PASSED）。
+
+### [2026-12-23] 專案規則重構、新增 `PROJECT_SPEC.md`／`AGENTS.md`、更新 `DESIGN.md` 與建立 4 個 Workspace Skills — Execution Agent — DONE
+- **Completed(已完成)：**
+  - **精簡 [AGENT.md](file:///c:/Projects/climate-change-simulator/AGENT.md)**（從 122 行濃縮為精簡 `必須 / 禁止` 規則與交付護欄），並新增 Antigravity 自動載入入口 [AGENTS.md](file:///c:/Projects/climate-change-simulator/AGENTS.md)。
+  - **新增 [PROJECT_SPEC.md](file:///c:/Projects/climate-change-simulator/PROJECT_SPEC.md)**：承接專案專屬目錄結構、9 模組順序、命名慣例、`localStorage` 鍵與 17 條 `CAUSAL_RULES`／資產規範。
+  - **更新 [DESIGN.md](file:///c:/Projects/climate-change-simulator/DESIGN.md)**：同步現行色票（4 區頂端背景色）、自架字體、Canvas PNG 中文保護、桌遊木質手牌托盤、左下 Pip `84px`／右下 Zoom 佈局、單一星星制（`/12 ★`）、Sandbox `.json` `Project ▾` 流程與 `19 項測試` 檢查清單。
+  - **建立 4 個 Skills（`.agents/skills/`）**：`verify-and-deliver`、`deploy-gh-pages`（含 `scripts/deploy-check.mjs`）、`compress-assets`、`bilingual-font-sync`。
+  - **修補 [scripts/safety-check.mjs](file:///c:/Projects/climate-change-simulator/scripts/safety-check.mjs)**：略過 Git 內建範例檔 `.git/hooks/*.sample`，消除 `push-to-checkout.sample` 誤報。
+- **Files touched(變更檔案)：** `AGENT.md`, `AGENTS.md`, `PROJECT_SPEC.md`, `DESIGN.md`, `scripts/safety-check.mjs`, `.agents/skills/*/SKILL.md`, `.agents/skills/deploy-gh-pages/scripts/deploy-check.mjs`, `PROGRESS.md`。
+- **Verification(驗證)：** `node scripts/build.mjs`（542,330 bytes，9 個模組）、`node tests/run-tests.mjs`（19/19 PASSED，`runSelfTest()` 72/72 PASSED）、`node scripts/safety-check.mjs`（6/6 PASSED）、`deploy-check.mjs`（40/40 OK，0 缺檔，0 絕對路徑）。

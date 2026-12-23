@@ -106,6 +106,10 @@ function scanCodeDirs(relDirs) {
       if (path.resolve(full) === path.resolve(ROOT, 'scripts', 'safety-check.mjs')) {
         continue;
       }
+      // Skip default git sample hook templates created by `git init`
+      if (relDir === '.git/hooks' && f.name.endsWith('.sample')) {
+        continue;
+      }
       if (!/\.(js|mjs|cjs|html|css|sh|ps1)$/i.test(f.name) && relDir !== '.git/hooks') {
         continue;
       }

@@ -519,42 +519,51 @@
 
 ## 7. UI(使用者介面) 版面、Accessibility(無障礙) 與遊戲流程
 
+### 色彩、字體與立體元件規範（現行基準）
+- **品牌與頂列色票**：海洋藍至青綠漸層（`#1B7FA3 → #2494C7 → #20B2AA`），Hero 深藍漸層（`#154E96 → #1E72BF → #2785CE`），深海藍文字 `#1A2E44`。
+- **4 區頂端背景色（與 JPEG 頂部實測像素一致，消除 iPad 4:3 淺色接縫）**：`#e5dced`（`Human Choices`）、`#c9e5d5`（`Energy, Land & Farming`）、`#badff0`（`Gases`）、`#cde9f4`（`Impacts`）。
+- **因果箭頭色盲友善配色**：正相關 `+` 紅實線 `#e85349`、負相關 `−` 藍虛線 `#2d82d6`（皆加白色外框描邊與白字圓徽）；`Check ✓` 正確保留紅／藍並於右上角加掛小型綠 `✓`。
+- **立體 3D 按鍵**：頂部柔和高光＋底部厚實內斜邊（`inset 0 -3px / -4px 0`）＋`:active` 下壓；當前關卡分頁為暖奶油金（`#ffea94 → #ffd564 → #f5be41`）配右上金星徽章。
+- **自架離線字體（`./fonts/`，約 341 KB，零外部 CDN）**：
+  - `--font-display`：`"Fredoka", "Chiron GoRound TC", ...`（標題、Logo 字標、按鈕、膠囊、分區標籤）
+  - `--font-body`：`"Nunito Sans", "Chiron GoRound TC", ...`（內文、卡片、彈窗說明）
+  - 字重上限提醒：`Fredoka`／`Nunito Sans` 原生 `400–700`，`Chiron GoRound TC` 為 `500`／`700`（553 字子集）；首頁 `.qm-card-title` 使用 `font-weight: 600`。元件 CSS **禁止**硬編碼舊字體名稱（如 `"Nunito"`／`"Poppins"`），一律使用 `var(--font-display)` 或 `var(--font-body)`。
+  - **Canvas PNG 中文保護**：Report Card 匯出前須等待 `document.fonts.ready`（含逾時保護），學生姓名含中文字時改用統一系統繁中字型堆疊（`PingFang TC`, `Hiragino Sans CNS`, `Microsoft JhengHei UI`, `Microsoft JhengHei`, `Noto Sans CJK TC`, `Heiti TC`）並限制字重 `700`。
+
 ### 首頁 Quest Map（單頁平板橫向零捲動）
 - **背景與版面**：`min-h-dvh` 單頁平板適配（`1024×768` 橫向與桌機零垂直捲動，手機直向自然捲動）；低對比世界地圖大陸／經緯線／指南針 SVG + 底部柔和波浪冰山剪影 + 超慢速飄移雲朵（支援 `prefers-reduced-motion: reduce`）。
-- **精簡頂部列（`56–60px`）**：左側為 `assets/ui/logo-icon.png` + 雙行圓體 HTML 字標（`CLIMATE DETECTIVE` / `ADVENTURE`）；右側**僅保留 2 顆**白色立體按鈕：**`Field Guide`** 與 **`EN / 中文`**（非點擊統計不放頂部列）。
-- **海洋藍 Pip Hero 橫幅**：加深海洋藍漸層（`#154E96 → #1E72BF → #2785CE`）+ 等高線 SVG + 透明底 `assets/ui/pip-mascot.png`（禁 `mix-blend-mode: multiply`）+ 對話氣泡。底部水平整合進度條（`Missions: X/4 Completed`、`Score: X/400`、亮綠填充）與兩個半透明平面狀態膠囊（`X/12 Stars`、`Level 1..5 • Rank`）。
-- **4 欄 Quest Map 卡片**：`QUEST MAP` 標題列最右側對齊精簡青綠膠囊 **`Sandbox Mode →`**；下方 4 張等高 `16:10` 任務卡（`assets/mission-1..3-*.jpeg` + `assets/mission-4-earth-rescue.jpeg`），區分 `COMPLETED`（淡綠框 + `REPLAY MISSION →`）、`CURRENT MISSION`（亮藍框 + 綠開鎖 + `START MISSION →`）、鎖定（灰階閉鎖）。
-- **Detective Field Guide 彈窗**：首次造訪自動開啟一次（`localStorage` 鍵 `cda_field_guide_seen`；程式碼註解提醒共用平板可改 `sessionStorage`）。含 3 步驟向量預覽卡、`+` / `−` 箭頭比較卡、圓形 Pip 小提示列，底部僅保留單一主要按鈕 **`Got It! Let's Play →`**（移除次要 `Close` 按鈕；支援 `×`、點擊遮罩與 `Escape` 關閉）。
+- **精簡頂部列（`56–60px`）**：左側為 `assets/ui/logo-icon.png` + 雙行描邊圓體 HTML 字標（`CLIMATE DETECTIVE` / `ADVENTURE`）；右側**僅保留 2 顆**白色立體按鈕：**`Field Guide`** 與 **`EN / 中文`**（非點擊統計不放頂部列）。
+- **海洋藍 Pip Hero 橫幅**：加深海洋藍漸層（`#154E96 → #1E72BF → #2785CE`）+ 等高線 SVG + 透明底 `assets/ui/pip-mascot.png`（禁 `mix-blend-mode: multiply`）+ 對話氣泡。底部水平整合進度條（`Missions: X/4 Completed`、亮綠填充）與兩個半透明平面狀態膠囊（`X/12 Stars`、`Level 1..5 • Rank`）——**全站採單一星星制，不顯示 `Score /400`**。
+- **4 欄 Quest Map 卡片**：`QUEST MAP` 標題列最右側對齊 `Report Card`、教師控制台圖示與青綠膠囊 **`Sandbox Mode →`**；下方 4 張等高 `16:10` 任務卡（`assets/mission-1..3-*.jpeg` + `assets/mission-4-earth-rescue.jpeg`），區分 `COMPLETED`（淡綠框 + `REPLAY MISSION →`）、`CURRENT MISSION`（亮藍框 + 綠開鎖 + `START MISSION →`）、鎖定（灰階閉鎖）。
+- **Detective Field Guide 彈窗**：首次造訪自動開啟一次（`localStorage` 鍵 `cda_field_guide_seen`）。含 3 步驟向量預覽卡、`+` / `−` 箭頭比較卡、圓形 Pip 小提示列，底部僅保留單一主要按鈕 **`Got It! Let's Play →`**（支援 `×`、點擊遮罩與 `Escape` 關閉）。
 
 ### 模擬工作區版面（`100dvh`，`1024×768` 與 `1180×820` 零溢位）
-- **Top Bar(頂部導覽列，`56–60px`)**：左側為可回首頁的 Logo 鎖定組合 + 獨立 **`44×44px` `Home` 圖示鍵**；中央為 `Stage 1`、`Stage 2`、`Stage 3`、`Stage 4`、`Sandbox` 分頁；右側為白色立體膠囊 **`Field Guide`**、**`Presets`**（僅沙盒）與 **`EN / 中文`**。切換任何關卡／沙盒／首頁皆呼叫 `CS.Canvas.closeAllPopovers()` 清除所有浮層。
-- **單行精簡浮動 HUD**：
-  - **左側**：合併後的 **`Badges & Combos`** 按鈕（清晰內聯 SVG 獎盃、`X/4`，點開抽屜同時檢視 Badges 與 Combos）；已移除 `Planet Meter` 與畫布 `Score`。
-  - **中央**：`▶ Run / ⏸ Pause`、`↺` 純圖示重設模擬、單一循環速度膠囊（`1x → 2x → 0.5x`）、**`Trend`** 開關按鈕（已移除 `>| Step` 與 `Link Mode`）。
-  - **右側**：任務模式為 **`Hint`**（內含低調次要 **`Show Answer`** 與重開任務目標入口）、**`Reset Stage`**、**`Check ✓`**；沙盒模式為 **`Check ✓`** 與 **`Export ▾`** 下拉選單（`Save Project` / `Export PNG`）。
+- **Top Bar(頂部導覽列，`54px`)**：強制 `flex-wrap: nowrap !important`（防 iPad 跌行）；左側為可回首頁的 Logo 鎖定組合 + 獨立 **`44×44px` `Home` 圖示鍵**；中央為 `Stage 1`、`Stage 2`、`Stage 3`、`Stage 4`、`Report Card`、`Sandbox` 分頁；右側為冰白立體膠囊 **`Field Guide`**、**`Presets`**（僅沙盒）與 **`EN / 中文`**。切換任何關卡／沙盒／首頁皆呼叫 `CS.Canvas.closeAllPopovers()` 清除所有浮層。
+- **右上角整合浮動 HUD（單行霧白膠囊）**：
+  - 由左至右：**`Badges & Combos`**（`🏆 X/4` 黃色膠囊）、`▶ Run / ⏸ Pause`（藍）、`↺` 重設模擬（白）、單一循環速度鍵（`1x → 2x → 0.5x`）、**`Trend`**（翠綠，開啟可拖曳且可右下角縮放之 `#trend-drawer`），分隔線後為 **`Reset Stage`** 與 **`Check ✓`**（任務模式）或 **`Project ▾`** 與 **`Check ✓`**（沙盒模式：`Save Project (.json)` / `Load Saved` / `Import .json`）。`Hint` 收於 Pip `TIPS` 氣泡內（含低調次要 **`Show Answer`** 與重開任務目標入口）。
 - **4 區滿版 Eco-World 畫布**：
-  - 4 欄滿版 `.jpeg` 背景（`assets/backgrounds/zone_bg_*.jpeg`）置於 `#canvas-stage` 且**不隨縮放變形留白**；統一欄位標題為 `Human Choices`、`Energy, Land & Farming`、`Gases`、`Impacts`。
-  - 頂部可摺疊 **Pip 偵探提示橫條**（`.eco-coach-top-bar`，`assets/ui/pip-mascot.png`）。
-  - 左下角浮動縮放工具列：**`− | 100% | + | Fit All | Auto-Arrange`**（縮放僅作用於卡片與 SVG 箭頭層）。
-  - 可拖曳、非阻擋浮動 **`#trend-drawer`**（支援 **`Focus / All`** 曲線篩選、`⤢` 放大檢視、無單位 Y 軸 `Lower / Baseline / Higher`）。
+  - 4 欄滿版 `.jpeg` 背景（`assets/backgrounds/zone_bg_*.jpeg`）置於 `#canvas-stage` 且**不隨縮放變形留白**；頂部為飽和漸層立體分區膠囊（`Human Choices`、`Energy, Land & Farming`、`Gases`、`Impacts`），水平對齊不換行。
+  - **左下角**：放大版 **Pip 破框金邊圓章**（`84px` / 平板 `74px`、`assets/ui/pip-mascot.png` 透明底＋預設收合 `TIPS ▾` 對話氣泡，答對歡呼跳動＋紙花、答錯搖頭並展開提示）。
+  - **右下角**：奶油白磨砂縮放與 **`Auto-Arrange`** 膠囊（**`− | 100% | + | Fit All | Auto-Arrange`**，支援點擊／雙擊輸入縮放百分比，縮放僅作用於卡片與 SVG 箭頭層）。
+  - 可拖曳、右下角可調整大小的非阻擋浮動 **`#trend-drawer`**（支援 **`Focus / All`** 曲線篩選、`⤢` 放大檢視、無單位 Y 軸 `Lower / Baseline / Higher`、自動避開卡片垂直置中彈出）。
 - **橫向扁卡、雙側磁吸連接點與精準 SVG 箭頭**：
-  - 每區採**單欄直排＋微幅水平錯位（`±18px`）**；卡片為 **`176×58px` 橫向扁卡**（左圖示 `object-fit: contain`、右完整簡稱無單字孤行、底無單位中點雙向連續刻度＋`▼▼`–`▲▲` 箭號）。
+  - 每區採**單欄直排＋微幅水平錯位（`±18px`）**；卡片為 **`176×58px` 橫向扁卡**（iPad `160×56px`；左圖示 `object-fit: contain`、右完整簡稱無單字孤行、底無單位中點雙向連續刻度＋`▼▼`–`▲▲` 箭號）。
   - 點擊卡身開啟浮動滑桿氣泡（`Less / Baseline / More`，`×` 僅關閉氣泡不刪卡），拖動即觸發下游即時連動（`propagateLive`）與箭頭白點流動動畫（`@keyframes ecoEdgeFlow`）。
   - 卡面左右兩側設有 **`18×18px` 連接圓點**（`.eco-port-in` / `.eco-port-out`，透明 `::before` 保留 `44×44px` 觸控區），支援磁吸接近放大發光動畫（`76px` 範圍）、**直接拖曳橡皮筋曲線連線**與 **Tap-to-Connect** 備援。
   - 箭頭依實際卡片邊界框精準對齊左右圓點中心（`ResizeObserver` 即時重算），採卡通配色 **`#e85349`**（紅實線 `+`）與 **`#2d82d6`**（藍虛線 `−`）配白色外框與白字圓形徽章，並具備**跨卡自動弧形繞行（Smart Bypass Arc）**。
   - 按下 **`Check ✓`** 後，正確連線**保留紅／藍顏色**並在中央徽章右上角加掛**小型綠色 `✓` 徽章**；錯誤／無效連線標示紅虛線 `!` 警示，並同步彈出雙語**檢查結果摘要彈窗**。
-- **底部卡牌式手牌列（`#palette-panel`）**：
-  - 如卡牌遊戲般「打出即從手牌消失、拖回下方即收回手牌」（`.is-return-target` 藍色光暈提示）。
-  - **Stage 1–4** 隱藏分類分頁並**隨機洗牌（Fisher-Yates）**置中呈現；**Sandbox** 保留 5 個分類分頁（`All`、`Human Choices`、`Energy, Land & Farming`、`Gases`、`Impacts`）。
-  - 改用 **Pointer Events** 支援滑鼠與 iPad 觸控拖拉上板，配垂直置中精巧 `44×44px` 圓形 `<` / `>` 按鈕、`env(safe-area-inset-bottom)` 安全邊距，以及不裁切的獨立浮動放大預覽層（`#deck-inspect-portal`，`position: fixed; z-index: 9999; scale(1.38)`、金框與提示）。
+- **底部桌遊木質凹槽手牌列（`#palette-panel`）**：
+  - 採「木塊底座＋深色雕刻橫向凹槽＋前置斜邊擋板」桌遊卡槽（`.eco-wood-tray`）；卡片為 `96×108px`（iPad `90×102px`）彩色粗外框＋暖奶油象牙卡身＋暖米桃插圖框。
+  - 較長英文名稱使用 `FACTOR_NAMES.md` 記錄的 **Option B 雙層名稱**（底部手牌用 `deckLabel`，畫布上方與彈窗保留原定 `shortName`）。
+  - 如卡牌遊戲般「打出即從手牌消失、拖回下方即平滑變形收回手牌」；**Stage 1–4** 隱藏分類分頁並**隨機洗牌**置中呈現，**Sandbox** 保留 5 個分類分頁；含 `env(safe-area-inset-bottom)` 安全邊距與獨立浮動放大預覽層（`#deck-inspect-portal`，`position: fixed; z-index: 9999`）。
 
-### 遊戲流程與任務（共 4 關，總分 `/400`、12 星）
-- 每次進入 **Stage 1–4** 會自動彈出精簡 **Mission Goal** 提示卡（含 `Start Mission!`）。全部關卡完成彈窗皆提供 **`Stay & Explore`**（`留在此關探索`）讓學生繼續留在畫布互動。
+### 遊戲流程與任務（共 4 關，單一星星制 `/12 ★`）
+- 每次進入 **Stage 1–4** 會自動彈出精簡 **Mission Goal** 提示卡（含 `Start Mission!`）。全部關卡完成彈窗皆提供 **`Stay & Explore`**（`留在此關探索`）讓學生繼續留在畫布互動；Stage 4 另提供 **`View Report Card →`**。
+- **鼓勵式 3 星里程碑**（每項各 1 星）：`Mission Complete`（完成連線）、`Smart Detective`（未看答案且提示 ≤ 2 次）、`Quiz Master`（完成科學問答／挑戰；Stage 1 以錯誤 ≤ 2 次計）。
 1. **任務 1 — Understanding the Greenhouse Effect(認識溫室效應)**：
    - **卡片**：`fossil_fuel`、`co2`、`ghg`、`global_temp`（4 張）。
    - **必備連結（3 條）**：`fossil_fuel -> co2 (+)`、`co2 -> ghg (+)`、`ghg -> global_temp (+)`。
    - **鷹架支援**：虛線插槽（Ghost Drop Slots），拖至對應區域時**自動對齊置中**。
-   - **完成**：星等評分（3★=100、2★=80、1★=60）+ 科學小知識 + 解鎖任務 2。
 2. **任務 2 — Role of Forests & Cows(森林與畜牧的角色)**：
    - **卡片**：`fossil_fuel`、`forest_area`、`cattle_population`（`Cow Population`）、`co2`、`methane`、`ghg`、`global_temp`（7 張）。
    - **必備連結（6 條）**：`fossil_fuel -> co2 (+)`、`forest_area -> co2 (−)`、`cattle_population -> methane (+)`、`co2 -> ghg (+)`、`methane -> ghg (+)`、`ghg -> global_temp (+)`。
@@ -566,33 +575,32 @@
 4. **任務 4 — Earth Rescue(地球救援行動)**：
    - **卡片（8 張）**：`solar_wind`、`reforestation`、`renewable_capacity`、`fossil_fuel`、`forest_area`、`co2`、`ghg`、`global_temp`。
    - **必備連結（7 條）**：`solar_wind -> renewable_capacity (+)`、`renewable_capacity -> fossil_fuel (−)`、`fossil_fuel -> co2 (+)`、`reforestation -> forest_area (+)`、`forest_area -> co2 (−)`、`co2 -> ghg (+)`、`ghg -> global_temp (+)`。
-   - **精簡 3 步驟科學探究彈窗**（單步顯示、可捲動卡片防爆版）：
-     1. **Hypothesis(假說)** → 2. **Controlled A/B/C Experiment Table(控制變因實驗記錄表)** → 3. **Evidence-Based Reasoning(實證推理)**。
+   - **精簡 3 步驟科學探究彈窗**（單步顯示、可捲動卡片防爆版）：1. **Hypothesis(假說)** → 2. **Controlled A/B/C Experiment Table(控制變因實驗記錄表)** → 3. **Evidence-Based Reasoning(實證推理)**。
    - **首頁縮圖**：`assets/mission-4-earth-rescue.jpeg`（4:3 卡通風格、無文字）。
 5. **Sandbox Mode(沙盒模式)**：
    - 解鎖全部 12 項核心 + 5 項人類選擇因素。
-   - **3 個 Preset(預設情境) 按鈕**：`Load Complete Example`、`Low-Emission Scenario`、`High-Emission Scenario`（載入時自動執行 `CS.Charts.propagateLive()` 確保下游數值與驅動滑桿即時對應）。
+   - **3 個 Preset(預設情境) 按鈕**：`Load Complete Example`、`Low-Emission Scenario`、`High-Emission Scenario`（載入時自動執行 `CS.Charts.propagateLive()`）。
    - **自由試錯 + `Check ✓` 驗證**：容許自由試錯連線，按下 `Check ✓`（或執行模擬）明確標錯與解釋，模擬僅傳遞有效連線。
-   - **儲存／載入／匯出**：`localStorage` 鍵 `climateSim_sandbox_v1`；透過 `Export ▾` 下拉選單提供離線 PNG 匯出（`climate-change-model.png`）。
+   - **`.json` 專案存取（`Project ▾` 選單）**：支援 `Save Project (.json)`（存本機＋下載 `climate-sandbox-project.json`）、`Load Saved`（載入本機存檔）與 `Import .json`（匯入檔案並保留學生自訂座標）。已移除舊版 Sandbox `Export PNG`。
 
 ---
 
 ## 8. 10 項驗證檢查清單與教師自訂指南
 
-### 10 項驗證檢查清單（對應 `tests/run-tests.mjs` 16 項測試 + `scripts/safety-check.mjs` 6 項檢查）
+### 10 項驗證檢查清單（對應 `tests/run-tests.mjs` 19 項測試 + `scripts/safety-check.mjs` 6 項檢查）
 1. **因果規則忠實度（17/17）**：`runSelfTest()` 100% 通過（含 `r09: global_temp -> extreme_weather (+)`，共 72 項檢查）。
 2. **多跳因果鏈檢查**：提高 `fossil_fuel` 會單調推升 `co2`、`ghg`、`global_temp`、`extreme_weather`、`flood_frequency`，並降低 `glacier_area`。
 3. **自由試錯驗證與提示防護**：正確識別自我迴圈、重複、反向、錯符號與非直接連結；模擬僅採計有效邊；`Check ✓` 彈出摘要與徽章回饋；`Hint` 採 2 段式提示（`Show Answer` 收於 `Hint` 彈窗內）。
-4. **離線單檔與相對路徑檢查**：`index.html` 零外部 CDN 請求；本機圖檔全採相對路徑且保留 PNG 透明通道。
+4. **離線單檔與相對路徑檢查**：`index.html` 零外部 CDN 請求；本機圖檔與自架字體全採相對路徑且保留 PNG 透明通道。
 5. **平板與觸控檢查**：實際觸控熱區 `>= 44px × 44px`；`1024×768` 與 `1180×820` 橫向零溢位；支援 Pointer 拖曳與 Tap-to-Connect；無單位中點雙向連續刻度。
 6. **色盲無障礙**：`+` 為 `#e85349` 紅實線 + 圓形 `+` 徽章；`−` 為 `#2d82d6` 藍虛線 + 圓形 `−` 徽章；驗證正確保留紅／藍顏色並附小型綠 `✓` 徽章；支援鍵盤導覽。
-7. **首頁與 Field Guide 完整性**：4 欄單頁平板版 Quest Map（`/400` 分、`/12` 星）、`cda_field_guide_seen` 首次自動開啟彈窗（單一 `Got It! Let's Play →` 按鈕）。
-8. **任務 1–4 進度與探究**：循序解鎖、星等計分、M1 自動吸附插槽、M2 `global_temp` + MCQ、M3 菱形 + 先預測後模擬、M4 `Earth Rescue` 3 步探究彈窗，以及過關 `Stay & Explore`。
-9. **沙盒功能與預設連動**：17 項因素、3 個預設情境自動執行 `propagateLive()`（`QA #8` 回歸測試）、`localStorage` 儲存／載入、`Export ▾` PNG 匯出與自由試錯 `Check ✓`。
-10. **雙語切換與工作區安全**：全站 **`EN / 中文`** 順暢切換；`node tests/run-tests.mjs`（16/16）與 `node scripts/safety-check.mjs`（6/6）皆以 exit `0` 通過。
+7. **首頁與 Field Guide 完整性**：4 欄單頁平板版 Quest Map（單一星星制 `/12 ★`）、`cda_field_guide_seen` 首次自動開啟彈窗（單一 `Got It! Let's Play →` 按鈕）。
+8. **任務 1–4 進度與探究**：循序解鎖、鼓勵式 3 星評分、M1 自動吸附插槽、M2 `global_temp` + MCQ、M3 菱形 + 先預測後模擬、M4 `Earth Rescue` 3 步探究彈窗，以及過關 `Stay & Explore`。
+9. **沙盒功能、預設連動與課堂工具**：17 項因素、3 個預設情境自動執行 `propagateLive()`（`QA #8` 回歸測試）、`.json` 儲存／載入／匯入、Report Card 獨立頁面與 PNG 匯出（含中文姓名保護）、Teacher Console（PIN `Blmcsswcw`、示範全解鎖、清除本機進度）。
+10. **雙語切換與工作區安全**：全站 **`EN / 中文`** 順暢切換；`node tests/run-tests.mjs`（19/19）與 `node scripts/safety-check.mjs`（6/6）皆以 exit `0` 通過。
 
 ### 教師自訂指南
 - **快速修改 `index.html`**：在 `index.html` 中搜尋 `TEACHER EDITABLE SECTION`（或編輯 `src/data.js` 後執行 `node scripts/build.mjs`）。
-- **新增因素**：在 `FACTORS` 中加入包含唯一 `id`、`name: { en, zh }`、`category`、`baseline: 50` 與 `icon` 的新物件。
-- **新增因果規則**：在 `CAUSAL_RULES` 附加 `{ id, from, to, sign, weight, scope, hintWrongDir, hintWrongSign, explanation }`（權重保持於 `0.3` 至 `0.6` 且避免產生循環），然後開啟瀏覽器 DevTools Console(開發者主控台) 執行 `runSelfTest()` 確認一致性。
+- **新增因素**：在 `FACTORS` 中加入包含唯一 `id`、`name: { en, zh }`、`shortName: { en, zh }`、`category`、`baseline: 50` 與 `icon` 的新物件（並同步更新 `FACTOR_NAMES.md` 與 `src/config/assetsConfig.js`）。
+- **新增因果規則**：在 `CAUSAL_RULES` 附加 `{ id, from, to, sign, weight, scope, hintWrongDir, hintWrongSign, explanation }`（權重保持於 `0.3` 至 `0.6` 且避免產生循環），然後開啟瀏覽器 DevTools Console 執行 `runSelfTest()` 確認一致性。
 - **新增／編輯任務**：在 `MISSIONS` 中新增或修改項目，指定 `allowedFactors`、`requiredEdges`、`ghostSlots`（選填）、`quiz` / `predictionChallenge` 與 `scienceFact`。
